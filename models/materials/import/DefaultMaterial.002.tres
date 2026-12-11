@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://mfaydd5o0m8b"]
+
+[resource]
+resource_name = "DefaultMaterial.002"
+cull_mode = 2
+roughness = 0.5

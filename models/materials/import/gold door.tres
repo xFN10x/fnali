@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://df5b50qoljj7f"]
+
+[resource]
+resource_name = "gold door"
+albedo_color = Color(0.9718961, 0.8658767, 0.5059693, 1)
+metallic = 1.0

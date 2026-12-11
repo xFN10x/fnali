@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://sdjrbsv0w2jc"]
+
+[ext_resource type="Shader" uid="uid://ccweidn6k7xfr" path="res://scenes/ui.gdshader" id="1_fgkus"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jr7lc"]
+shader = ExtResource("1_fgkus")
+shader_parameter/static_factor = 41.055
+shader_parameter/g = 1.0
+
+[node name="TitleScreen" type="Node2D" unique_id=2110876492]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1769872361]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1184982669]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1351101384]
+layout_mode = 2
+text = "START GAME"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1116607305]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1060307387]
+material = SubResource("ShaderMaterial_jr7lc")
+offset_right = 1920.0
+offset_bottom = 1044.0
+size_flags_vertical = 3

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://xm6l3qrlgctv"]
+
+[resource]
+resource_name = "idk dor"
+albedo_color = Color(0.836007, 0, 0.836007, 1)
+metallic = 1.0

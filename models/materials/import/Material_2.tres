@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bxptwbpw35hgp"]
+
+[resource]
+resource_name = "Material_2"
+albedo_color = Color(0, 1, 1, 1)
+metallic = 1.0

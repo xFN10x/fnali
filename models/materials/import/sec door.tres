@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cwu3pql3p8jxv"]
+
+[resource]
+resource_name = "sec door"
+albedo_color = Color(0.63174367, 0.6379926, 0.6739363, 1)
+metallic = 1.0

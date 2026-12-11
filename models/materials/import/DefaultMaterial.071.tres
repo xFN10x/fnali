@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://rc174gewitc1"]
+
+[resource]
+resource_name = "DefaultMaterial.071"
+cull_mode = 2
+roughness = 0.5

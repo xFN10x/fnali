@@ -1,0 +1,21 @@
+[gd_resource type="Theme" format=3 uid="uid://cqht64vmbvwtr"]
+
+[ext_resource type="AudioStream" uid="uid://kr7c1c80hreq" path="res://sfx/ui_move.wav" id="2_hsj70"]
+[ext_resource type="AudioStream" uid="uid://dilxbvthxldum" path="res://sfx/ui_no.wav" id="3_fouto"]
+[ext_resource type="AudioStream" uid="uid://cdi804hd7wupa" path="res://sfx/ui_select.wav" id="4_ubx0p"]
+[ext_resource type="FontFile" uid="uid://dw81rj1wda8gu" path="res://font/GeistPixel-Regular-VariableFont_ELSH.ttf" id="5_hsj70"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7jkkc"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[resource]
+default_font = ExtResource("5_hsj70")
+BaseButton/sounds/focus_sound = ExtResource("2_hsj70")
+BaseButton/sounds/hover_sound = ExtResource("2_hsj70")
+BaseButton/sounds/pressed_disabled_sound = ExtResource("3_fouto")
+BaseButton/sounds/pressed_sound = ExtResource("4_ubx0p")
+Button/styles/normal = SubResource("StyleBoxFlat_7jkkc")
