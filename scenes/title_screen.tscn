@@ -4,7 +4,14 @@
 [ext_resource type="Shader" uid="uid://ccweidn6k7xfr" path="res://scenes/ui.gdshader" id="1_fgkus"]
 [ext_resource type="Texture2D" uid="uid://dghs6g3culhx3" path="res://textures/logo.jpg" id="1_sa3yf"]
 [ext_resource type="AudioStream" uid="uid://cpr4s3nkya2mn" path="res://sfx/title_screen_fade.wav" id="3_mgrm8"]
+[ext_resource type="Script" uid="uid://btkjnx33ps7s2" path="res://scripts/settings_menu.gd" id="4_3yumr"]
 [ext_resource type="AudioStream" uid="uid://dntcnuakqnt53" path="res://sfx/explosion.wav" id="4_dc4i4"]
+[ext_resource type="Script" uid="uid://dubx21l7ndrpp" path="res://scripts/setting/master_volume_setting.gd" id="5_3yumr"]
+[ext_resource type="Script" uid="uid://bokr3t7cg8qct" path="res://scripts/setting/resolution_setting.gd" id="5_mykxm"]
+[ext_resource type="Resource" uid="uid://b6ptccsnlhy5y" path="res://default_settings.tres" id="5_u26n3"]
+[ext_resource type="Script" uid="uid://b06ivs1ll1en2" path="res://scripts/setting/ui_sounds_setting.gd" id="6_cs5ya"]
+[ext_resource type="Script" uid="uid://cac6tdicwcpr4" path="res://scripts/setting/post_processing_setting.gd" id="6_tklts"]
+[ext_resource type="AudioStream" uid="uid://cu67egdmasarr" path="res://music/mus_title_screen.mp3" id="12_ib7db"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jr7lc"]
 shader = ExtResource("1_fgkus")
@@ -63,6 +70,17 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Music")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
 }
 
 [sub_resource type="Animation" id="Animation_3yumr"]
@@ -136,6 +154,20 @@ tracks/4/keys = {
 "update": 1,
 "values": [Vector2(9999, 0), Vector2(0, 0)]
 }
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Music")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(6.5833335),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cs5ya"]
 _data = {
@@ -143,11 +175,16 @@ _data = {
 &"intro": SubResource("Animation_3yumr")
 }
 
-[node name="TitleScreen" type="Node2D" unique_id=2110876492 node_paths=PackedStringArray("start_button", "settings_button", "end_button")]
+[node name="TitleScreen" type="Node2D" unique_id=2110876492 node_paths=PackedStringArray("start_button", "settings_button", "end_button", "settings_menu", "menus")]
 script = ExtResource("1_dc4i4")
-start_button = NodePath("UILayer/VBoxContainer/VBoxContainer/start")
-settings_button = NodePath("UILayer/VBoxContainer/VBoxContainer/settings")
-end_button = NodePath("UILayer/VBoxContainer/VBoxContainer/quit")
+start_button = NodePath("UILayer/VBoxContainer/Title/start")
+settings_button = NodePath("UILayer/VBoxContainer/Title/settings")
+end_button = NodePath("UILayer/VBoxContainer/Title/quit")
+settings_menu = NodePath("UILayer/VBoxContainer/Settings")
+menus = {
+"Settings": NodePath("UILayer/VBoxContainer/Settings"),
+"Title": NodePath("UILayer/VBoxContainer/Title")
+}
 
 [node name="Bg logo" type="Sprite2D" parent="." unique_id=1237574760]
 position = Vector2(960, 540)
@@ -178,29 +215,190 @@ mouse_behavior_recursive = 2
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/VBoxContainer" unique_id=1184982669]
+[node name="Title" type="VBoxContainer" parent="UILayer/VBoxContainer" unique_id=1184982669]
+visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UILayer/VBoxContainer/VBoxContainer" unique_id=749386402]
+[node name="Label" type="Label" parent="UILayer/VBoxContainer/Title" unique_id=749386402]
 layout_mode = 2
-text = "5 NIGHTS AT DIDDY'S"
+text = "5 NIGHTS AT LARTHERS"
 label_settings = SubResource("LabelSettings_0x68l")
 horizontal_alignment = 2
 
-[node name="VSeparator" type="VSeparator" parent="UILayer/VBoxContainer/VBoxContainer" unique_id=1120025944]
+[node name="VSeparator" type="VSeparator" parent="UILayer/VBoxContainer/Title" unique_id=1120025944]
 layout_mode = 2
 
-[node name="start" type="Button" parent="UILayer/VBoxContainer/VBoxContainer" unique_id=1351101384]
+[node name="start" type="Button" parent="UILayer/VBoxContainer/Title" unique_id=1351101384]
 layout_mode = 2
 text = "START GAME"
 
-[node name="settings" type="Button" parent="UILayer/VBoxContainer/VBoxContainer" unique_id=1706476367]
+[node name="settings" type="Button" parent="UILayer/VBoxContainer/Title" unique_id=1706476367]
 layout_mode = 2
 text = "SETTINGS"
 
-[node name="quit" type="Button" parent="UILayer/VBoxContainer/VBoxContainer" unique_id=1155076988]
+[node name="quit" type="Button" parent="UILayer/VBoxContainer/Title" unique_id=1155076988]
 layout_mode = 2
 text = "END"
+
+[node name="Settings" type="VBoxContainer" parent="UILayer/VBoxContainer" unique_id=1785288658 node_paths=PackedStringArray("back_button", "apply_button", "save_button", "settings")]
+layout_mode = 2
+script = ExtResource("4_3yumr")
+back_button = NodePath("HFlowContainer/Back")
+apply_button = NodePath("HFlowContainer/Apply")
+save_button = NodePath("HFlowContainer/Save Apply")
+settings = [NodePath("TabContainer/VIDEO/MarginContainer/VBoxContainer/Resolution"), NodePath("TabContainer/VIDEO/MarginContainer/VBoxContainer/PostProcessing"), NodePath("TabContainer/SOUND/MarginContainer/VBoxContainer/UI Sounds"), NodePath("TabContainer/SOUND/MarginContainer/VBoxContainer/Master Volume")]
+default_settings = ExtResource("5_u26n3")
+
+[node name="Label" type="Label" parent="UILayer/VBoxContainer/Settings" unique_id=1018692720]
+layout_mode = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_0x68l")
+horizontal_alignment = 2
+
+[node name="VSeparator" type="VSeparator" parent="UILayer/VBoxContainer/Settings" unique_id=1952933061]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="UILayer/VBoxContainer/Settings" unique_id=973272833]
+layout_mode = 2
+size_flags_vertical = 3
+tab_alignment = 2
+current_tab = 0
+tabs_position = 1
+
+[node name="VIDEO" type="ScrollContainer" parent="UILayer/VBoxContainer/Settings/TabContainer" unique_id=1054983923]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UILayer/VBoxContainer/Settings/TabContainer/VIDEO" unique_id=1269816833]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/VBoxContainer/Settings/TabContainer/VIDEO/MarginContainer" unique_id=563189687]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="Resolution" type="HFlowContainer" parent="UILayer/VBoxContainer/Settings/TabContainer/VIDEO/MarginContainer/VBoxContainer" unique_id=1463207051 node_paths=PackedStringArray("input", "text")]
+layout_mode = 2
+size_flags_horizontal = 17
+script = ExtResource("5_mykxm")
+input = NodePath("Dropdown")
+text = NodePath("Text")
+
+[node name="Text" type="Label" parent="UILayer/VBoxContainer/Settings/TabContainer/VIDEO/MarginContainer/VBoxContainer/Resolution" unique_id=2131049517]
+layout_mode = 2
+text = "RESOLUTION"
+
+[node name="Dropdown" type="OptionButton" parent="UILayer/VBoxContainer/Settings/TabContainer/VIDEO/MarginContainer/VBoxContainer/Resolution" unique_id=1920451100]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PostProcessing" type="HFlowContainer" parent="UILayer/VBoxContainer/Settings/TabContainer/VIDEO/MarginContainer/VBoxContainer" unique_id=632473707 node_paths=PackedStringArray("input", "text")]
+layout_mode = 2
+size_flags_horizontal = 17
+script = ExtResource("6_tklts")
+input = NodePath("Dropdown")
+optionName = 1
+text = NodePath("Text")
+
+[node name="Text" type="Label" parent="UILayer/VBoxContainer/Settings/TabContainer/VIDEO/MarginContainer/VBoxContainer/PostProcessing" unique_id=1616705259]
+layout_mode = 2
+text = "POST PROCESSING"
+
+[node name="Dropdown" type="OptionButton" parent="UILayer/VBoxContainer/Settings/TabContainer/VIDEO/MarginContainer/VBoxContainer/PostProcessing" unique_id=522989847]
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 3
+popup/item_0/text = "HIGH"
+popup/item_0/id = 2
+popup/item_1/text = "MEDIUM"
+popup/item_1/id = 1
+popup/item_2/text = "LOW"
+popup/item_2/id = 0
+
+[node name="SOUND" type="ScrollContainer" parent="UILayer/VBoxContainer/Settings/TabContainer" unique_id=1125811962]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UILayer/VBoxContainer/Settings/TabContainer/SOUND" unique_id=224892464]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/VBoxContainer/Settings/TabContainer/SOUND/MarginContainer" unique_id=139404152]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="Master Volume" type="HFlowContainer" parent="UILayer/VBoxContainer/Settings/TabContainer/SOUND/MarginContainer/VBoxContainer" unique_id=674335427 node_paths=PackedStringArray("input", "text")]
+layout_mode = 2
+size_flags_horizontal = 17
+script = ExtResource("5_3yumr")
+input = NodePath("HSlider")
+optionName = 2
+text = NodePath("Text")
+
+[node name="Text" type="Label" parent="UILayer/VBoxContainer/Settings/TabContainer/SOUND/MarginContainer/VBoxContainer/Master Volume" unique_id=816157224]
+layout_mode = 2
+text = "MASTER VOLUME"
+
+[node name="HSlider" type="HSlider" parent="UILayer/VBoxContainer/Settings/TabContainer/SOUND/MarginContainer/VBoxContainer/Master Volume" unique_id=1281528191]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="UI Sounds" type="HFlowContainer" parent="UILayer/VBoxContainer/Settings/TabContainer/SOUND/MarginContainer/VBoxContainer" unique_id=490157407 node_paths=PackedStringArray("input", "text")]
+layout_mode = 2
+size_flags_horizontal = 17
+script = ExtResource("6_cs5ya")
+input = NodePath("CheckButton")
+optionName = 3
+text = NodePath("Text")
+
+[node name="Text" type="Label" parent="UILayer/VBoxContainer/Settings/TabContainer/SOUND/MarginContainer/VBoxContainer/UI Sounds" unique_id=62293965]
+layout_mode = 2
+text = "UI SOUNDS"
+
+[node name="CheckButton" type="CheckButton" parent="UILayer/VBoxContainer/Settings/TabContainer/SOUND/MarginContainer/VBoxContainer/UI Sounds" unique_id=1214185413]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="VSeparator2" type="VSeparator" parent="UILayer/VBoxContainer/Settings" unique_id=233903883]
+visible = false
+layout_mode = 2
+
+[node name="HFlowContainer" type="HFlowContainer" parent="UILayer/VBoxContainer/Settings" unique_id=314029393]
+layout_mode = 2
+alignment = 2
+
+[node name="Save Apply" type="Button" parent="UILayer/VBoxContainer/Settings/HFlowContainer" unique_id=1124308833]
+layout_mode = 2
+text = "SAVE & APPLY"
+
+[node name="Apply" type="Button" parent="UILayer/VBoxContainer/Settings/HFlowContainer" unique_id=521983223]
+layout_mode = 2
+text = "APPLY"
+
+[node name="Back" type="Button" parent="UILayer/VBoxContainer/Settings/HFlowContainer" unique_id=1925094598]
+layout_mode = 2
+text = "BACK"
 
 [node name="BGColourLayer" type="CanvasLayer" parent="." unique_id=1906366141]
 layer = -2
@@ -228,3 +426,7 @@ color = Color(0, 0, 0, 0.7058824)
 libraries/ = SubResource("AnimationLibrary_cs5ya")
 
 [node name="AnimationSfx" type="AudioStreamPlayer" parent="." unique_id=1129335364]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=924378569]
+stream = ExtResource("12_ib7db")
+bus = &"Music"

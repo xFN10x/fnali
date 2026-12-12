@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Settings" format=3 uid="uid://b6ptccsnlhy5y"]
+
+[ext_resource type="Script" uid="uid://gpo65522mhcl" path="res://scripts/settings.gd" id="1_d4bs6"]
+
+[resource]
+script = ExtResource("1_d4bs6")
+settings = Dictionary[int, Variant]({
+0: 2,
+1: 0,
+2: 70,
+3: true
+})
+metadata/_custom_type_script = "uid://gpo65522mhcl"
