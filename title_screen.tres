@@ -5,8 +5,45 @@
 [ext_resource type="AudioStream" uid="uid://cdi804hd7wupa" path="res://sfx/ui_select.wav" id="4_ubx0p"]
 [ext_resource type="FontFile" uid="uid://dw81rj1wda8gu" path="res://font/GeistPixel-Regular-VariableFont_ELSH.ttf" id="5_hsj70"]
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_mykxm"]
+color = Color(1, 0, 0, 1)
+thickness = 5
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrbiq"]
+content_margin_left = 13.0
+content_margin_top = 13.0
+content_margin_right = 13.0
+content_margin_bottom = 13.0
+bg_color = Color(1, 0, 0, 0.7490196)
+draw_center = false
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_blend = true
+corner_detail = 15
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsj70"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7jkkc"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fouto"]
+bg_color = Color(0.23921569, 0, 0, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
@@ -18,4 +55,8 @@ BaseButton/sounds/focus_sound = ExtResource("2_hsj70")
 BaseButton/sounds/hover_sound = ExtResource("2_hsj70")
 BaseButton/sounds/pressed_disabled_sound = ExtResource("3_fouto")
 BaseButton/sounds/pressed_sound = ExtResource("4_ubx0p")
+Button/styles/disabled = SubResource("StyleBoxLine_mykxm")
+Button/styles/focus = SubResource("StyleBoxFlat_rrbiq")
+Button/styles/hover = SubResource("StyleBoxFlat_hsj70")
 Button/styles/normal = SubResource("StyleBoxFlat_7jkkc")
+Button/styles/pressed = SubResource("StyleBoxFlat_fouto")
