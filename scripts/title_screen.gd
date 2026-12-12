@@ -16,7 +16,7 @@ var end_button : Button
 @export var settings_menu : SettingsMenu
 
 @export
-var menus : Dictionary[String, Container]
+var menus : Array[Menu]
 
 var current_menu := "Title"
 var _last_menu := ""
@@ -40,7 +40,13 @@ func _process(delta: float) -> void:
 	skip_to_timer += delta;
 	if (_last_menu != current_menu):
 		for k in menus:
-			menus[k].visible = k == current_menu
+			if k.menu_name == current_menu:
+				k.visible = true
+				k.default_ui.grab_focus()
+			else:
+				k.visible = false
+				
+	_last_menu = current_menu
 	if (Input.is_action_just_pressed("in_skipintro") and not skip_to_timer >= skip_to):
 		skip_to_timer = skip_to
 		animations_node.seek(skip_to)

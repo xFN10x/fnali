@@ -1,5 +1,5 @@
 class_name SettingsMenu
-extends VBoxContainer
+extends Menu
 
 
 @export var back_button: Button
