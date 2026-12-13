@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://mpqklqhsbfq"]
+
+[ext_resource type="Texture2D" uid="uid://xlosr7squhby" path="res://models/crt_tv/textures/TVScreen_baseColor.jpeg" id="1_a0ips"]
+[ext_resource type="Texture2D" uid="uid://d1bbc771ysvy4" path="res://models/crt_tv/textures/TVScreen_metallicRoughness.png" id="2_d3irh"]
+[ext_resource type="Texture2D" uid="uid://bbm80jmiygvgo" path="res://models/crt_tv/textures/TVScreen_normal.png" id="3_gmhih"]
+
+[resource]
+resource_name = "TVScreen"
+albedo_texture = ExtResource("1_a0ips")
+metallic = 1.0
+metallic_texture = ExtResource("2_d3irh")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_d3irh")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_gmhih")
+ao_enabled = true
+ao_texture = ExtResource("2_d3irh")
+metadata/_gltf_primary_texture_coord = 0
