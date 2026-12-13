@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://cr7napmioypyn" path="res://scripts/game_handler.gd" id="1_ywbc3"]
 [ext_resource type="PackedScene" uid="uid://df7o7lum6dokw" path="res://models/map/proto2/scene.blend" id="3_74lek"]
 [ext_resource type="Script" uid="uid://6rr47tmiq3nh" path="res://scripts/gamecam.gd" id="3_iyx0m"]
-[ext_resource type="AudioStream" uid="uid://nn6wgxys8rkm" path="res://music/helltheme.wav" id="4_geob1"]
 [ext_resource type="Script" uid="uid://dp21h4d1e7qfj" path="res://scripts/doorHandler.gd" id="4_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://bf36anj7qcvr" path="res://models/officedoor.blend" id="5_lpvoh"]
 [ext_resource type="Script" uid="uid://dvf1vgwuu7vgo" path="res://scripts/door.gd" id="6_lpvoh"]
@@ -68,19 +67,6 @@ curve = SubResource("Curve_e88tn")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ywbc3"]
 size = Vector3(0.3244629, 1.0756836, 0.57373047)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1n2e5"]
-shader = ExtResource("13_ux3fn")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_lxx0k"]
-viewport_path = NodePath("Cameras/00_test_camera/sprite/SubViewport")
-
-[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_ccv5v"]
-exposure_multiplier = 0.17
-auto_exposure_enabled = true
-auto_exposure_speed = 1.55
-frustum_focal_length = 28.83
-auto_exposure_min_exposure_value = -12.3
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jr7lc"]
 shader = ExtResource("14_geob1")
 shader_parameter/static_factor = 6.7
@@ -89,6 +75,16 @@ shader_parameter/g = 0.001
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jtiad"]
 shader = ExtResource("15_g0hq5")
 shader_parameter/w = 684.19
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1n2e5"]
+shader = ExtResource("13_ux3fn")
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_ccv5v"]
+exposure_multiplier = 0.17
+auto_exposure_enabled = true
+auto_exposure_speed = 1.55
+frustum_focal_length = 28.83
+auto_exposure_min_exposure_value = -12.3
 
 [node name="MainGame" type="Node3D" unique_id=754643012]
 script = ExtResource("1_ywbc3")
@@ -103,6 +99,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.789043, 1.9816594, 0.441363
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=605364138]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+current = true
 fov = 45.0
 script = ExtResource("3_iyx0m")
 cameraXCurve = SubResource("Curve_iyx0m")
@@ -110,11 +107,6 @@ metadata/_custom_type_script = "uid://6rr47tmiq3nh"
 
 [node name="AudioListener3D" type="AudioListener3D" parent="Player/Camera3D" unique_id=1538537542]
 current = true
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Player" unique_id=1459217339]
-stream = ExtResource("4_geob1")
-autoplay = true
-bus = &"SFX"
 
 [node name="Map" parent="." unique_id=2091723161 instance=ExtResource("3_74lek")]
 
@@ -263,48 +255,45 @@ volume_db = -3.96
 unit_size = 3.2
 bus = &"SFX"
 
-[node name="Cameras" type="Node3D" parent="." unique_id=1213919632]
+[node name="Cameras" type="Node2D" parent="." unique_id=850349293]
 
-[node name="00_test_camera" type="Camera2D" parent="Cameras" unique_id=460050019]
-
-[node name="sprite" type="Sprite2D" parent="Cameras/00_test_camera" unique_id=2074027443]
-material = SubResource("ShaderMaterial_1n2e5")
-rotation = 0.0026950804
-scale = Vector2(1.2, 1.2)
-texture = SubResource("ViewportTexture_lxx0k")
-
-[node name="SubViewport" type="SubViewport" parent="Cameras/00_test_camera/sprite" unique_id=643184005]
-size = Vector2i(1600, 900)
-
-[node name="physical" type="Camera3D" parent="Cameras/00_test_camera/sprite/SubViewport" unique_id=1813957734]
-transform = Transform3D(0.4621711, -0.29860067, 0.8350063, -0.011466354, 0.9395136, 0.34231937, -0.8867166, -0.16778459, 0.43079224, 20.189394, 4.2909636, -2.7964478)
-attributes = SubResource("CameraAttributesPhysical_ccv5v")
-fov = 45.197388
-
-[node name="AudioListener3D" type="AudioListener3D" parent="Cameras/00_test_camera/sprite/SubViewport/physical" unique_id=132926366]
-current = true
-
-[node name="StaticLayer" type="CanvasLayer" parent="Cameras/00_test_camera" unique_id=1209188738]
+[node name="StaticLayer" type="CanvasLayer" parent="Cameras" unique_id=301298820]
 layer = 90
-offset = Vector2(-960, -540)
-transform = Transform2D(1, 0, 0, 1, -960, -540)
+visible = false
 
-[node name="ColorRect" type="ColorRect" parent="Cameras/00_test_camera/StaticLayer" unique_id=130517514]
+[node name="ColorRect" type="ColorRect" parent="Cameras/StaticLayer" unique_id=1411660547]
 material = SubResource("ShaderMaterial_jr7lc")
 offset_right = 1920.0
 offset_bottom = 1080.0
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="StaticLayer2" type="CanvasLayer" parent="Cameras/00_test_camera" unique_id=768304522]
+[node name="StaticLayer2" type="CanvasLayer" parent="Cameras" unique_id=1746393457]
 layer = 9999
-offset = Vector2(-960, -540)
-transform = Transform2D(1, 0, 0, 1, -960, -540)
+visible = false
 
-[node name="ColorRect" type="ColorRect" parent="Cameras/00_test_camera/StaticLayer2" unique_id=1524061693]
+[node name="ColorRect" type="ColorRect" parent="Cameras/StaticLayer2" unique_id=388112580]
 material = SubResource("ShaderMaterial_jtiad")
 offset_right = 1920.0
 offset_bottom = 1080.0
 size_flags_vertical = 3
 mouse_filter = 2
 color = Color(1, 1, 1, 0.078431375)
+
+[node name="00_left_door" type="SubViewportContainer" parent="Cameras" unique_id=293888455]
+visible = false
+material = SubResource("ShaderMaterial_1n2e5")
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="00_left_door" type="SubViewport" parent="Cameras/00_left_door" unique_id=944149678]
+handle_input_locally = false
+size = Vector2i(1600, 900)
+render_target_update_mode = 0
+
+[node name="physical" type="Camera3D" parent="Cameras/00_left_door/00_left_door" unique_id=105518237]
+transform = Transform3D(0.4621711, -0.29860067, 0.8350063, -0.011466354, 0.9395136, 0.34231937, -0.8867166, -0.16778459, 0.43079224, 20.189394, 4.2909636, -2.7964478)
+attributes = SubResource("CameraAttributesPhysical_ccv5v")
+fov = 45.197388
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Cameras/00_left_door/00_left_door/physical" unique_id=1866700200]
