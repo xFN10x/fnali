@@ -1,4 +1,5 @@
 @tool
+class_name Door
 extends Node3D
 
 @export var ActiveInEditor := false

@@ -1,7 +1,15 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cgkkdhfydfmeg"]
 
+[ext_resource type="Texture2D" uid="uid://cle5hysapakdq" path="res://textures/doorpl.png" id="1_pbn2l"]
+[ext_resource type="Texture2D" uid="uid://bwb3x6bxit5q6" path="res://textures/doorpl_roughness.png" id="2_7jtbh"]
+
 [resource]
 resource_name = "Material"
 cull_mode = 2
-albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
-roughness = 0.5
+albedo_texture = ExtResource("1_pbn2l")
+metallic = 1.0
+metallic_texture = ExtResource("2_7jtbh")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_7jtbh")
+roughness_texture_channel = 1
+metadata/_gltf_primary_texture_coord = 0

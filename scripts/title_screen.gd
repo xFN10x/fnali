@@ -21,12 +21,21 @@ var menus : Array[Menu]
 var current_menu := "Title"
 var _last_menu := ""
 
+func load_game():
+	get_tree().change_scene_to_file("res://scenes/night.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	animations_node.play("intro")
+	start_button.pressed.connect(func(): 
+		$Music.stop()
+		animations_node.play("start")
+	)
+	
 	end_button.pressed.connect(func(): 
 		get_tree().quit()
 	)
+	
 	settings_button.pressed.connect(func(): 
 		current_menu = "Settings"
 	)
@@ -42,7 +51,7 @@ func _process(delta: float) -> void:
 		for k in menus:
 			if k.menu_name == current_menu:
 				k.visible = true
-				k.default_ui.grab_focus()
+				k.default_ui.grab_focus(true)
 			else:
 				k.visible = false
 				

@@ -18,7 +18,7 @@ float random(vec2 uv) {
 
 void fragment() {
 	rnd = step(0.5, sin(random(floor((UV) * w))));
-	COLOR = vec4(rnd, rnd, rnd, 1);
+	COLOR = vec4(rnd, rnd, rnd, COLOR.a);
 }
 
 //void light() {
