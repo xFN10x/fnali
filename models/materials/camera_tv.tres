@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cbij2xp4s3esn"]
+
+[ext_resource type="Shader" uid="uid://v3n24oxkddk3" path="res://shaders/camera_tv.tres" id="1_bnba5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bnba5")
+shader_parameter/brightness = 0.5

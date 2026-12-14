@@ -40,6 +40,8 @@ func _ready() -> void:
 		_mouse_on = false;
 		)
 
+func _clickable_process():
+	pass
 
 func _process(delta: float) -> void:
 	if not _cooldown <= 0:
@@ -47,3 +49,4 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("in_click_clickable") and _mouse_on and _cooldown <= 0:
 		clicked()
 		_cooldown = delay_seconds
+	_clickable_process()

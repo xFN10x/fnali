@@ -20,7 +20,7 @@ mesh_library/use_node_names_as_mesh_names=false
 mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
-nodes/root_scale=0.02
+nodes/root_scale=0.015
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
@@ -37,10 +37,18 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=2
+materials/extract=0
 materials/extract_format=0
 materials/extract_path="res://models/materials/import"
-_subresources={}
+_subresources={
+"materials": {
+"TVScreen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/materials/camera_tv.tres",
+"use_external/path": "uid://cbij2xp4s3esn"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true
