@@ -2,7 +2,7 @@ class_name GameHandler
 extends Node3D
 
 @export var time := 0
-@export var camera : Camera3D
+@export var camera : GameCamera
 
 static var instance : GameHandler
 

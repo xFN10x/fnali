@@ -3,4 +3,5 @@
 [resource]
 resource_name = "DefaultMaterial.035"
 cull_mode = 2
+vertex_color_use_as_albedo = true
 roughness = 0.5

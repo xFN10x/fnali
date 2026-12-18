@@ -2,28 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://dvo412r273vrt" path="res://models/materials/worn-aluminum-bl/worn-aluminum_roughness.png" id="1_8ydoy"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_aye5f"]
-metadata/_preview_in_3d_space_ = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_as3kt"]
-noise = SubResource("FastNoiseLite_aye5f")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_4yhmu"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_aye5f"]
-noise = SubResource("FastNoiseLite_4yhmu")
-
 [resource]
 resource_name = "Glass"
 transparency = 4
 cull_mode = 2
+vertex_color_use_as_albedo = true
 albedo_color = Color(0, 0.794221, 0.9063355, 0.0109090805)
 metallic_texture = ExtResource("1_8ydoy")
 metallic_texture_channel = 2
 roughness_texture = ExtResource("1_8ydoy")
 roughness_texture_channel = 1
-subsurf_scatter_strength = 1.0
-subsurf_scatter_texture = SubResource("NoiseTexture2D_aye5f")
-refraction_scale = -0.09
-refraction_texture = SubResource("NoiseTexture2D_as3kt")
-disable_receive_shadows = true

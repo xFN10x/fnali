@@ -254,6 +254,10 @@ in_click_clickable={
 )]
 }
 
+[layer_names]
+
+3d_render/layer_20="No Shadow"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

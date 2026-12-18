@@ -5,6 +5,18 @@
 [ext_resource type="AudioStream" uid="uid://cdi804hd7wupa" path="res://sfx/ui_select.wav" id="4_ubx0p"]
 [ext_resource type="FontFile" uid="uid://dw81rj1wda8gu" path="res://font/GeistPixel-Regular-VariableFont_ELSH.ttf" id="5_hsj70"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubx0p"]
+content_margin_left = 13.0
+content_margin_top = 13.0
+content_margin_right = 13.0
+content_margin_bottom = 13.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+corner_detail = 1
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_mykxm"]
 color = Color(1, 0, 0, 1)
 thickness = 5
@@ -51,6 +63,30 @@ border_width_bottom = 5
 
 [resource]
 default_font = ExtResource("5_hsj70")
+BGButton/base_type = &"BaseButton"
+BGButton/colors/font_color = Color(1, 1, 1, 1)
+BGButton/colors/font_disabled_color = Color(0.5132329, 0.5132329, 0.5132329, 1)
+BGButton/colors/font_focus_color = Color(0, 0, 0, 1)
+BGButton/colors/font_hover_color = Color(0, 0, 0, 1)
+BGButton/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+BGButton/colors/font_outline_color = Color(0, 0, 0, 1)
+BGButton/colors/font_pressed_color = Color(0, 0, 0, 1)
+BGButton/colors/icon_disabled_color = Color(0, 0, 0, 1)
+BGButton/colors/icon_focus_color = Color(0, 0, 0, 1)
+BGButton/colors/icon_hover_color = Color(0, 0, 0, 1)
+BGButton/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+BGButton/colors/icon_normal_color = Color(0, 0, 0, 1)
+BGButton/colors/icon_pressed_color = Color(0, 0, 0, 1)
+BGButton/constants/align_to_largest_stylebox = 0
+BGButton/constants/h_separation = 0
+BGButton/constants/icon_max_width = 0
+BGButton/constants/outline_size = 0
+BGButton/font_sizes/font_size = 50
+BGButton/styles/disabled = SubResource("StyleBoxFlat_ubx0p")
+BGButton/styles/focus = SubResource("StyleBoxFlat_ubx0p")
+BGButton/styles/hover = SubResource("StyleBoxFlat_ubx0p")
+BGButton/styles/normal = SubResource("StyleBoxFlat_ubx0p")
+BGButton/styles/pressed = SubResource("StyleBoxFlat_ubx0p")
 BaseButton/sounds/focus_sound = ExtResource("2_hsj70")
 BaseButton/sounds/hover_sound = ExtResource("2_hsj70")
 BaseButton/sounds/pressed_disabled_sound = ExtResource("3_fouto")
@@ -60,6 +96,8 @@ Button/styles/focus = SubResource("StyleBoxFlat_rrbiq")
 Button/styles/hover = SubResource("StyleBoxFlat_hsj70")
 Button/styles/normal = SubResource("StyleBoxFlat_7jkkc")
 Button/styles/pressed = SubResource("StyleBoxFlat_fouto")
+CameraButton/base_type = &"BGButton"
+CameraButton/font_sizes/font_size = 32
 Slider/sounds/drag_ended_sound = null
 Slider/sounds/drag_started_sound = ExtResource("4_ubx0p")
 Slider/sounds/focus_sound = ExtResource("2_hsj70")

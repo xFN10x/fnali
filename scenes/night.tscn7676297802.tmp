@@ -1,0 +1,409 @@
+[gd_scene format=3 uid="uid://b0a2pbu8ypdox"]
+
+[ext_resource type="Environment" uid="uid://cmgdahajrj66v" path="res://scenes/gameEnviroment.tres" id="1_bl13t"]
+[ext_resource type="Script" uid="uid://cr7napmioypyn" path="res://scripts/game_handler.gd" id="1_ywbc3"]
+[ext_resource type="PackedScene" uid="uid://df7o7lum6dokw" path="res://models/map/proto2/scene.blend" id="3_74lek"]
+[ext_resource type="Script" uid="uid://6rr47tmiq3nh" path="res://scripts/gamecam.gd" id="3_iyx0m"]
+[ext_resource type="PackedScene" uid="uid://bf36anj7qcvr" path="res://models/officedoor.blend" id="5_lpvoh"]
+[ext_resource type="Script" uid="uid://yefwlp0lqicy" path="res://scripts/camera_tv.gd" id="6_g0hq5"]
+[ext_resource type="Script" uid="uid://dvf1vgwuu7vgo" path="res://scripts/door.gd" id="6_lpvoh"]
+[ext_resource type="AudioStream" uid="uid://dvfdlpj4m0y7k" path="res://sfx/161190__volivieri__storm-door-slam-01.wav" id="7_at5dv"]
+[ext_resource type="Material" uid="uid://nodudurmuec0" path="res://models/materials/spark.tres" id="7_jcd4p"]
+[ext_resource type="Shader" uid="uid://hxo6u5g5exge" path="res://shaders/crt.gdshader" id="8_mxwfo"]
+[ext_resource type="PackedScene" uid="uid://b0f0f4cib8e7i" path="res://models/button.blend" id="10_dfedx"]
+[ext_resource type="Script" uid="uid://y2ybav3elsmg" path="res://scripts/button.gd" id="11_dfedx"]
+[ext_resource type="AudioStream" uid="uid://xt2btx84r8gs" path="res://sfx/spinopel-mechanical-push-switcher-393300.mp3" id="12_dfedx"]
+[ext_resource type="Shader" uid="uid://1d4vjrvifbqu" path="res://shaders/static.gdshader" id="15_g0hq5"]
+[ext_resource type="PackedScene" uid="uid://cu48j5fq3jxyq" path="res://models/crt_tv/crt_tv.blend" id="16_geob1"]
+[ext_resource type="Script" uid="uid://dhyfh1qyf4mjn" path="res://scripts/security_camera.gd" id="17_g0hq5"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_sn0t7"]
+
+[sub_resource type="Compositor" id="Compositor_errlg"]
+
+[sub_resource type="Curve" id="Curve_iyx0m"]
+_limits = [-30.0, 30.0, 0.0, 1.0]
+_data = [Vector2(0, -29.280006), 0.0, -1.9000113, 0, 0, Vector2(1, 30), -1.2261376, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_ccv5v"]
+exposure_multiplier = 0.17
+auto_exposure_enabled = true
+auto_exposure_speed = 1.55
+frustum_focal_length = 28.83
+auto_exposure_min_exposure_value = -12.3
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gbe2w"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2piwc"]
+shader = ExtResource("15_g0hq5")
+shader_parameter/w = 640.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mxwfo"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mxwfo"]
+width = 1118
+height = 1147
+noise = SubResource("FastNoiseLite_mxwfo")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtiad"]
+shader = ExtResource("8_mxwfo")
+shader_parameter/scanlines_1 = 480.0
+shader_parameter/scanlines_2 = 640.0
+shader_parameter/scan_reduction = 0.1
+shader_parameter/vinnette_alpla = 1.0
+shader_parameter/vinnette_inner_radius = 0.0
+shader_parameter/vinnette_outer_radius = 0.66
+
+[sub_resource type="CameraTexture" id="CameraTexture_mxwfo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g0hq5"]
+size = Vector3(0.7402954, 0.789978, 0.609375)
+
+[sub_resource type="Animation" id="Animation_g0hq5"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Player/Camera3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, -0.70710677, 0, 0.70710677)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Player/Camera3D:fov")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [45.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../Player/Camera3D:cameraControllable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_mxwfo"]
+resource_name = "enter"
+length = 0.5
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Player/Camera3D")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, -0.074824095, 0, 0.5, 1, 1.513, -0.198, -0.101)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Player/Camera3D")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, -0.70710677, 0, 0.70710677, 0.5, 1, 0, -0.529919, 0, 0.848048)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../Player/Camera3D:fov")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [45.0, 10.9]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Player/Camera3D:cameraControllable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"showLastCamera"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7xgsy"]
+_data = {
+&"RESET": SubResource("Animation_g0hq5"),
+&"enter": SubResource("Animation_mxwfo")
+}
+
+[sub_resource type="Curve" id="Curve_lpvoh"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.94820714, 0.72727275), 1.4909608, 1.4909608, 0, 0, Vector2(1, 1), 1.4, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bhunq"]
+lifetime_randomness = 0.65
+emission_shape_scale = Vector3(1.46, 0.015, 0.365)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -720.0
+angle_max = 720.0
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 7.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -6, 0)
+damping_min = 1.0
+damping_max = 3.0000002
+use_scale_3d = true
+scale_3d_min = Vector3(0.1, 0.1, 0.1)
+scale_3d_max = Vector3(0.2, 0.2, 0.2)
+turbulence_noise_strength = 0.34
+collision_mode = 1
+collision_friction = 0.06
+collision_bounce = 0.0
+collision_use_scale = true
+
+[sub_resource type="Curve" id="Curve_e88tn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_6m08f"]
+material = ExtResource("7_jcd4p")
+size = 0.05
+sections = 6
+section_length = 0.001
+section_segments = 4
+curve = SubResource("Curve_e88tn")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ywbc3"]
+size = Vector3(0.3244629, 1.0756836, 0.57373047)
+
+[node name="MainGame" type="Node3D" unique_id=754643012]
+script = ExtResource("1_ywbc3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1589222839]
+environment = ExtResource("1_bl13t")
+camera_attributes = SubResource("CameraAttributesPractical_sn0t7")
+compositor = SubResource("Compositor_errlg")
+
+[node name="Player" type="Node3D" parent="." unique_id=1998825956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.789043, 1.9816594, 0.44136393)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=605364138]
+transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, 1.513, -0.198, -0.101)
+current = true
+fov = 45.0
+script = ExtResource("3_iyx0m")
+cameraXCurve = SubResource("Curve_iyx0m")
+metadata/_custom_type_script = "uid://6rr47tmiq3nh"
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Player/Camera3D" unique_id=1538537542]
+current = true
+
+[node name="Map" parent="." unique_id=2091723161 instance=ExtResource("3_74lek")]
+
+[node name="cameras" type="Node3D" parent="Map" unique_id=900415728]
+
+[node name="00_left_door" type="Camera3D" parent="Map/cameras" unique_id=1502141221]
+transform = Transform3D(0.46217114, -0.2986007, 0.8350063, -0.011466355, 0.9395137, 0.34231943, -0.88671666, -0.16778462, 0.43079224, 20.189394, 4.2909636, -2.7964478)
+attributes = SubResource("CameraAttributesPhysical_ccv5v")
+fov = 45.197388
+script = ExtResource("17_g0hq5")
+cam_name = &"00_left_door"
+metadata/_custom_type_script = "uid://dhyfh1qyf4mjn"
+
+[node name="cameraTv" parent="Map" unique_id=1317192189 node_paths=PackedStringArray("touchbox") instance=ExtResource("16_geob1")]
+transform = Transform3D(-0.461328, 0, 0.8872297, 0, 1, 0, -0.8872297, 0, -0.461328, 7.6633425, 1.3886807, -0.95292276)
+script = ExtResource("6_g0hq5")
+tv_texture = SubResource("ViewportTexture_gbe2w")
+tv_brightness = 4.805
+touchbox = NodePath("Area3D")
+
+[node name="SubViewport" type="SubViewport" parent="Map/cameraTv" unique_id=310474359]
+
+[node name="Static" type="Sprite2D" parent="Map/cameraTv/SubViewport" unique_id=183852626]
+material = SubResource("ShaderMaterial_2piwc")
+texture = SubResource("NoiseTexture2D_mxwfo")
+
+[node name="StaticLayer2" type="CanvasLayer" parent="Map/cameraTv/SubViewport" unique_id=1817780242]
+layer = 9999
+
+[node name="ColorRect" type="ColorRect" parent="Map/cameraTv/SubViewport/StaticLayer2" unique_id=604270926]
+material = SubResource("ShaderMaterial_jtiad")
+offset_right = 1920.0
+offset_bottom = 1080.0
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(1, 1, 1, 0.078431375)
+
+[node name="SelectedCamera" type="Sprite2D" parent="Map/cameraTv/SubViewport" unique_id=71138892]
+texture = SubResource("CameraTexture_mxwfo")
+
+[node name="Area3D" type="Area3D" parent="Map/cameraTv" unique_id=1984019110]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/cameraTv/Area3D" unique_id=1320045870]
+transform = Transform3D(0.99998546, -0.0037908298, -0.0038352907, 0.0037924382, 0.9999927, 0.0004129508, 0.0038338304, -0.00042746484, 0.9999927, -0.0055594444, 0.30018175, 0.2655244)
+shape = SubResource("BoxShape3D_g0hq5")
+
+[node name="Camera3D" type="Camera3D" parent="Map/cameraTv" unique_id=839234254]
+transform = Transform3D(-0.9986061, 0, 0.05278182, 0, 1, 0, -0.05278182, 0, -0.9986061, -0.038, 0.407, -2.7)
+fov = 18.7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Map/cameraTv" unique_id=1370099393]
+libraries/ = SubResource("AnimationLibrary_7xgsy")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Map" unique_id=2094984150]
+transform = Transform3D(-0.52927387, 0, 0.8484511, 0, 1, 0, -0.8484511, 0, -0.52927387, -8.660426, 1.7716508, 1.7622674)
+light_energy = 9.54
+shadow_enabled = true
+spot_range = 6.5693088
+spot_attenuation = -0.1
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Map" unique_id=822371359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9022832, 4.4225855, 1.6868877)
+shadow_enabled = true
+omni_range = 37.721
+omni_attenuation = 0.865
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Map" unique_id=1000905646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9727845, 2.0338717, 0.8152471)
+shadow_enabled = true
+omni_range = 7.129
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Map" unique_id=2117438292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5119457, 2.0338717, -4.130885)
+visible = false
+light_energy = 14.8
+shadow_enabled = true
+omni_range = 7.129
+
+[node name="floorParticleCollisionBox" type="GPUParticlesCollisionBox3D" parent="Map" unique_id=547817842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3703613, -0.42626953, 0.2727661)
+size = Vector3(12.740723, 1.1474609, 11.473755)
+
+[node name="officeDoorLeft" parent="Map" unique_id=615148482 node_paths=PackedStringArray("DustParticles", "CloseSound") instance=ExtResource("5_lpvoh")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.497, 3.361, -2.5552142)
+script = ExtResource("6_lpvoh")
+ActiveInEditor = true
+DustParticles = NodePath("GPUParticles3D")
+CloseSound = NodePath("AudioStreamPlayer3D")
+doorYCurve = SubResource("Curve_lpvoh")
+doorCloseSpeed = 3.56
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Map/officeDoorLeft" unique_id=821903032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1342056, 0)
+emitting = false
+amount = 1000
+lifetime = 2.4
+one_shot = true
+explosiveness = 1.0
+randomness = 0.85
+fixed_fps = 60
+interpolate = false
+trail_enabled = true
+trail_lifetime = 0.12
+process_material = SubResource("ParticleProcessMaterial_bhunq")
+draw_pass_1 = SubResource("RibbonTrailMesh_6m08f")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Map/officeDoorLeft" unique_id=712486159]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2.2539322, 0)
+stream = ExtResource("7_at5dv")
+volume_db = -10.337
+unit_size = 17.42
+bus = &"SFX"
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Map/officeDoorLeft" unique_id=742374337]
+size = Vector3(3.14, 4.5, 0.55)
+
+[node name="officeDoorRight" parent="Map" unique_id=1151937699 node_paths=PackedStringArray("DustParticles", "CloseSound") instance=ExtResource("5_lpvoh")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.497, 3.361, 3.5616348)
+script = ExtResource("6_lpvoh")
+ActiveInEditor = true
+DustParticles = NodePath("GPUParticles3D")
+CloseSound = NodePath("AudioStreamPlayer3D")
+doorYCurve = SubResource("Curve_lpvoh")
+doorCloseSpeed = 3.56
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Map/officeDoorRight" unique_id=608856437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1342056, 0)
+emitting = false
+amount = 1000
+lifetime = 2.4
+one_shot = true
+explosiveness = 1.0
+randomness = 0.85
+fixed_fps = 60
+interpolate = false
+trail_enabled = true
+trail_lifetime = 0.12
+process_material = SubResource("ParticleProcessMaterial_bhunq")
+draw_pass_1 = SubResource("RibbonTrailMesh_6m08f")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Map/officeDoorRight" unique_id=1349562731]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2.2539322, 0)
+stream = ExtResource("7_at5dv")
+volume_db = -10.337
+unit_size = 17.42
+bus = &"SFX"
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Map/officeDoorRight" unique_id=1355363372]
+size = Vector3(3.14, 4.5, 0.55)
+
+[node name="buttonRight" parent="Map" unique_id=1111124036 node_paths=PackedStringArray("door", "touchbox", "click_sound_player") instance=ExtResource("10_dfedx")]
+transform = Transform3D(5.2453665e-08, 0, 0.39999998, 0, 0.39999998, 0, -0.39999998, 0, 5.2453665e-08, 5.619799, 1.3372657, 3.3503232)
+script = ExtResource("11_dfedx")
+door = NodePath("../officeDoorRight")
+touchbox = NodePath("touchArea")
+click_sound_player = NodePath("clickSound")
+
+[node name="touchArea" type="Area3D" parent="Map/buttonRight" unique_id=1181005568]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/buttonRight/touchArea" unique_id=381628480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13439989, 0.037841797, -0.0026855469)
+shape = SubResource("BoxShape3D_ywbc3")
+
+[node name="clickSound" type="AudioStreamPlayer3D" parent="Map/buttonRight" unique_id=1156674675]
+stream = ExtResource("12_dfedx")
+volume_db = -3.96
+unit_size = 3.2
+bus = &"SFX"
+
+[node name="buttonLeft" parent="Map" unique_id=1772618322 node_paths=PackedStringArray("door", "touchbox", "click_sound_player") instance=ExtResource("10_dfedx")]
+transform = Transform3D(-1.7484554e-08, 0, -0.39999998, 0, 0.39999998, 0, 0.39999998, 0, -1.7484554e-08, 5.619799, 1.3372657, -2.356581)
+script = ExtResource("11_dfedx")
+door = NodePath("../officeDoorLeft")
+touchbox = NodePath("touchArea")
+click_sound_player = NodePath("clickSound")
+
+[node name="touchArea" type="Area3D" parent="Map/buttonLeft" unique_id=1371739173]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/buttonLeft/touchArea" unique_id=1387706620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13439989, 0.037841797, -0.0026855469)
+shape = SubResource("BoxShape3D_ywbc3")
+
+[node name="clickSound" type="AudioStreamPlayer3D" parent="Map/buttonLeft" unique_id=47173437]
+stream = ExtResource("12_dfedx")
+volume_db = -3.96
+unit_size = 3.2
+bus = &"SFX"

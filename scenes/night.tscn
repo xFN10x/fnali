@@ -4,19 +4,23 @@
 [ext_resource type="Script" uid="uid://cr7napmioypyn" path="res://scripts/game_handler.gd" id="1_ywbc3"]
 [ext_resource type="PackedScene" uid="uid://df7o7lum6dokw" path="res://models/map/proto2/scene.blend" id="3_74lek"]
 [ext_resource type="Script" uid="uid://6rr47tmiq3nh" path="res://scripts/gamecam.gd" id="3_iyx0m"]
-[ext_resource type="Script" uid="uid://dp21h4d1e7qfj" path="res://scripts/doorHandler.gd" id="4_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://bf36anj7qcvr" path="res://models/officedoor.blend" id="5_lpvoh"]
 [ext_resource type="Script" uid="uid://yefwlp0lqicy" path="res://scripts/camera_tv.gd" id="6_g0hq5"]
 [ext_resource type="Script" uid="uid://dvf1vgwuu7vgo" path="res://scripts/door.gd" id="6_lpvoh"]
 [ext_resource type="AudioStream" uid="uid://dvfdlpj4m0y7k" path="res://sfx/161190__volivieri__storm-door-slam-01.wav" id="7_at5dv"]
 [ext_resource type="Material" uid="uid://nodudurmuec0" path="res://models/materials/spark.tres" id="7_jcd4p"]
+[ext_resource type="Shader" uid="uid://hxo6u5g5exge" path="res://shaders/crt.gdshader" id="8_mxwfo"]
 [ext_resource type="PackedScene" uid="uid://b0f0f4cib8e7i" path="res://models/button.blend" id="10_dfedx"]
+[ext_resource type="AudioStream" uid="uid://cf4xyleof062s" path="res://sfx/noise.wav" id="10_g0hq5"]
 [ext_resource type="Script" uid="uid://y2ybav3elsmg" path="res://scripts/button.gd" id="11_dfedx"]
 [ext_resource type="AudioStream" uid="uid://xt2btx84r8gs" path="res://sfx/spinopel-mechanical-push-switcher-393300.mp3" id="12_dfedx"]
-[ext_resource type="Shader" uid="uid://b808xei0br380" path="res://shaders/camera.tres" id="13_ux3fn"]
-[ext_resource type="Shader" uid="uid://ccweidn6k7xfr" path="res://scenes/ui.gdshader" id="14_geob1"]
 [ext_resource type="Shader" uid="uid://1d4vjrvifbqu" path="res://shaders/static.gdshader" id="15_g0hq5"]
 [ext_resource type="PackedScene" uid="uid://cu48j5fq3jxyq" path="res://models/crt_tv/crt_tv.blend" id="16_geob1"]
+[ext_resource type="Script" uid="uid://dhyfh1qyf4mjn" path="res://scripts/security_camera.gd" id="17_g0hq5"]
+[ext_resource type="PackedScene" uid="uid://djbka3yhbbdfi" path="res://models/light.blend" id="18_f6bwt"]
+[ext_resource type="Texture2D" uid="uid://cj0qp60ophe6m" path="res://textures/map.png" id="18_mxwfo"]
+[ext_resource type="Script" uid="uid://dnsfgji7s50vu" path="res://scripts/camera_button.gd" id="19_7xgsy"]
+[ext_resource type="Texture2D" uid="uid://bvqpl321h41ty" path="res://textures/arrow_button.png" id="20_dfdsg"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_sn0t7"]
 
@@ -26,6 +30,412 @@
 _limits = [-30.0, 30.0, 0.0, 1.0]
 _data = [Vector2(0, -29.280006), 0.0, -1.9000113, 0, 0, Vector2(1, 30), -1.2261376, 0.0, 0, 0]
 point_count = 2
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_ccv5v"]
+exposure_multiplier = 0.17
+auto_exposure_enabled = true
+auto_exposure_scale = 0.15
+auto_exposure_speed = 1.55
+frustum_focal_length = 18.8
+auto_exposure_min_exposure_value = -12.3
+
+[sub_resource type="Animation" id="Animation_geob1"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.15154639, 0.51150525, 0.085304506, 0.84149826)
+
+[sub_resource type="Animation" id="Animation_7xgsy"]
+resource_name = "turn"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.142992, 0.586304, 0.098702, 0.791239, 2, 1, -0.172661, 0.142812, 0.019415, 0.97438, 4, 1, -0.172661, 0.142812, 0.019415, 0.97438, 8, 1, -0.142992, 0.586304, 0.098702, 0.791239)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dfdsg"]
+_data = {
+&"RESET": SubResource("Animation_geob1"),
+&"turn": SubResource("Animation_7xgsy")
+}
+
+[sub_resource type="Animation" id="Animation_dfdsg"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.07182021, 0.8825591, 0.1582105, -0.4369218)
+
+[sub_resource type="Animation" id="Animation_f6bwt"]
+resource_name = "turn"
+length = 12.0
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.035187, 0.970532, 0.170149, 0.166972, 2, 1, -0.158211, 0.436922, 0.07182, 0.882559, 4, 1, -0.151247, -0.455666, -0.085516, 0.873029, 6, 1, -0.151247, -0.455666, -0.085516, 0.873029, 8, 1, -0.158211, 0.436922, 0.07182, 0.882559, 10, 1, -0.035187, 0.970532, 0.170149, 0.166972)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kyeot"]
+_data = {
+&"RESET": SubResource("Animation_dfdsg"),
+&"turn": SubResource("Animation_f6bwt")
+}
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gbe2w"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2piwc"]
+shader = ExtResource("15_g0hq5")
+shader_parameter/w = 640.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mxwfo"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mxwfo"]
+width = 640
+height = 480
+noise = SubResource("FastNoiseLite_mxwfo")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtiad"]
+shader = ExtResource("8_mxwfo")
+shader_parameter/scanlines_1 = 480.0
+shader_parameter/scanlines_2 = 640.0
+shader_parameter/scan_reduction = 0.1
+shader_parameter/vinnette_alpla = 0.55999998748288
+shader_parameter/vinnette_inner_radius = 0.0
+shader_parameter/vinnette_outer_radius = 0.66
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g0hq5"]
+size = Vector3(0.7402954, 0.789978, 0.609375)
+
+[sub_resource type="Animation" id="Animation_g0hq5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Player/Camera3D:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [45.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../cameraUI:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:showing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:_can_be_clicked")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../cameraUI:process_mode")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Player/Camera3D:cameraControl")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Player/Camera3D:cameraBaseRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-90]
+}
+
+[sub_resource type="Animation" id="Animation_mxwfo"]
+resource_name = "enter"
+length = 0.5
+step = 0.008333334
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Player/Camera3D")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, -0.074824095, 0, 0.5, 1, 1.513, -0.198, -0.101)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Player/Camera3D:fov")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [45.0, 10.9]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"showLastCamera"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../cameraUI:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:_can_be_clicked")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../cameraUI:process_mode")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [4, 0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Player/Camera3D:cameraBaseRotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-90, -64]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Player/Camera3D:cameraControl")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_p5xwe"]
+resource_name = "exit"
+length = 0.5
+step = 0.008333334
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Player/Camera3D")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1.513, -0.198, -0.101, 0.5, 1, 0, -0.074824095, 0)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Player/Camera3D:fov")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [10.9, 45.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../cameraUI:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:_can_be_clicked")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../cameraUI:process_mode")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../Player/Camera3D:cameraControl")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Player/Camera3D:cameraBaseRotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-64, -90]
+}
+
+[sub_resource type="Animation" id="Animation_kyeot"]
+resource_name = "switch"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:showing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7xgsy"]
+_data = {
+&"RESET": SubResource("Animation_g0hq5"),
+&"enter": SubResource("Animation_mxwfo"),
+&"exit": SubResource("Animation_p5xwe"),
+&"switch": SubResource("Animation_kyeot")
+}
 
 [sub_resource type="Curve" id="Curve_lpvoh"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.94820714, 0.72727275), 1.4909608, 1.4909608, 0, 0, Vector2(1, 1), 1.4, 0.0, 0, 0]
@@ -69,27 +479,27 @@ curve = SubResource("Curve_e88tn")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ywbc3"]
 size = Vector3(0.3244629, 1.0756836, 0.57373047)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jr7lc"]
-shader = ExtResource("14_geob1")
-shader_parameter/static_factor = 6.7
-shader_parameter/g = 0.001
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtiad"]
+atlas = ExtResource("20_dfdsg")
+region = Rect2(0, 0, 42.132813, 102)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtiad"]
-shader = ExtResource("15_g0hq5")
-shader_parameter/w = 684.19
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f6bwt"]
+load_path = "res://.godot/imported/arrow_button.png-7345a88482b1c08b1b088a262f1b01c0.ctex"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1n2e5"]
-shader = ExtResource("13_ux3fn")
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxx0k"]
+atlas = SubResource("CompressedTexture2D_f6bwt")
+region = Rect2(84, 0, 42.133, 102)
 
-[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_ccv5v"]
-exposure_multiplier = 0.17
-auto_exposure_enabled = true
-auto_exposure_speed = 1.55
-frustum_focal_length = 28.83
-auto_exposure_min_exposure_value = -12.3
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kyeot"]
+load_path = "res://.godot/imported/arrow_button.png-7345a88482b1c08b1b088a262f1b01c0.ctex"
 
-[node name="MainGame" type="Node3D" unique_id=754643012]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wc0xb"]
+atlas = SubResource("CompressedTexture2D_kyeot")
+region = Rect2(42, 0, 42.133, 102)
+
+[node name="MainGame" type="Node3D" unique_id=754643012 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_ywbc3")
+camera = NodePath("Player/Camera3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1589222839]
 environment = ExtResource("1_bl13t")
@@ -100,7 +510,7 @@ compositor = SubResource("Compositor_errlg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.789043, 1.9816594, 0.44136393)
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=605364138]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -0.074824095, 0)
+transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, 0, -0.074824095, 0)
 current = true
 fov = 45.0
 script = ExtResource("3_iyx0m")
@@ -112,9 +522,95 @@ current = true
 
 [node name="Map" parent="." unique_id=2091723161 instance=ExtResource("3_74lek")]
 
-[node name="crt_tv" parent="Map" unique_id=1317192189 instance=ExtResource("16_geob1")]
-transform = Transform3D(-0.461328, 0, 0.8872297, 0, 1, 0, -0.8872297, 0, -0.461328, 7.6759953, 1.382577, -0.94578624)
+[node name="cameras" type="Node3D" parent="Map" unique_id=900415728]
+
+[node name="00" type="SubViewport" parent="Map/cameras" unique_id=2118956783]
+size = Vector2i(640, 480)
+
+[node name="00_left_door" type="Camera3D" parent="Map/cameras/00" unique_id=1502141221 node_paths=PackedStringArray("animation")]
+transform = Transform3D(0.46217108, -0.2986007, 0.8350064, -0.011466352, 0.9395137, 0.34231946, -0.8867164, -0.16778465, 0.43079233, 20.189394, 4.2909636, -2.7964478)
+attributes = SubResource("CameraAttributesPhysical_ccv5v")
+fov = 65.100006
+script = ExtResource("17_g0hq5")
+cam_name = &"00_left_door"
+animation = NodePath("AnimationPlayer")
+metadata/_custom_type_script = "uid://dhyfh1qyf4mjn"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Map/cameras/00/00_left_door" unique_id=1160564837]
+libraries/ = SubResource("AnimationLibrary_dfdsg")
+
+[node name="99" type="SubViewport" parent="Map/cameras" unique_id=694563345]
+size = Vector2i(640, 480)
+
+[node name="99_test" type="Camera3D" parent="Map/cameras/99" unique_id=940149107 node_paths=PackedStringArray("animation")]
+transform = Transform3D(-0.60788196, 0.26502243, -0.74849325, -0.011480072, 0.93962264, 0.34201986, 0.7939437, 0.2165006, -0.5681374, 35.651653, 4.2909636, -4.179286)
+attributes = SubResource("CameraAttributesPhysical_ccv5v")
+fov = 65.100006
+script = ExtResource("17_g0hq5")
+cam_name = &"00_left_door"
+animation = NodePath("AnimationPlayer")
+metadata/_custom_type_script = "uid://dhyfh1qyf4mjn"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Map/cameras/99/99_test" unique_id=1222850308]
+libraries/ = SubResource("AnimationLibrary_kyeot")
+
+[node name="cameraTv" parent="Map" unique_id=1317192189 node_paths=PackedStringArray("cameras", "touchbox", "click_sound_player") instance=ExtResource("16_geob1")]
+transform = Transform3D(-0.461328, 0, 0.8872297, 0, 1, 0, -0.8872297, 0, -0.461328, 7.6633425, 1.3886807, -0.95292276)
 script = ExtResource("6_g0hq5")
+tv_texture = SubResource("ViewportTexture_gbe2w")
+tv_brightness = 4.805
+cameras = [NodePath("../cameras/00/00_left_door"), NodePath("../cameras/99/99_test")]
+showing = true
+touchbox = NodePath("Area3D")
+click_sound_player = NodePath("@AudioStreamPlayer3D@21349")
+
+[node name="SubViewport" type="SubViewport" parent="Map/cameraTv" unique_id=310474359]
+size = Vector2i(640, 480)
+
+[node name="Static" type="Sprite2D" parent="Map/cameraTv/SubViewport" unique_id=183852626]
+visible = false
+material = SubResource("ShaderMaterial_2piwc")
+position = Vector2(320, 240)
+texture = SubResource("NoiseTexture2D_mxwfo")
+
+[node name="StaticLayer2" type="CanvasLayer" parent="Map/cameraTv/SubViewport" unique_id=1817780242]
+layer = 9999
+
+[node name="ColorRect" type="ColorRect" parent="Map/cameraTv/SubViewport/StaticLayer2" unique_id=604270926]
+material = SubResource("ShaderMaterial_jtiad")
+offset_right = 1920.0
+offset_bottom = 1080.0
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(1, 1, 1, 0.078431375)
+
+[node name="SelectedCamera" type="Sprite2D" parent="Map/cameraTv/SubViewport" unique_id=71138892]
+position = Vector2(320, 240)
+
+[node name="Area3D" type="Area3D" parent="Map/cameraTv" unique_id=1984019110]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/cameraTv/Area3D" unique_id=1320045870]
+transform = Transform3D(0.99998546, -0.0037908298, -0.0038352907, 0.0037924382, 0.9999927, 0.0004129508, 0.0038338304, -0.00042746484, 0.9999927, -0.0055594444, 0.30018175, 0.2655244)
+shape = SubResource("BoxShape3D_g0hq5")
+
+[node name="Camera3D" type="Camera3D" parent="Map/cameraTv" unique_id=839234254]
+transform = Transform3D(-0.9986061, 0, 0.05278182, 0, 1, 0, -0.05278182, 0, -0.9986061, -0.038, 0.407, -2.7)
+fov = 18.7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Map/cameraTv" unique_id=1370099393]
+libraries/ = SubResource("AnimationLibrary_7xgsy")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Map/cameraTv" unique_id=2076255113]
+stream = ExtResource("10_g0hq5")
+volume_db = -29.31
+unit_size = 19.8
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Map/cameraTv" unique_id=961715844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4053806, 0)
+shadow_enabled = true
+spot_range = 7.931
+spot_attenuation = 1.21
+spot_angle = 61.27
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Map" unique_id=2094984150]
 transform = Transform3D(-0.52927387, 0, 0.8484511, 0, 1, 0, -0.8484511, 0, -0.52927387, -8.660426, 1.7716508, 1.7622674)
@@ -134,6 +630,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9727845, 2.0338717, 0.81524
 shadow_enabled = true
 omni_range = 7.129
 
+[node name="OmniLight3D4" type="OmniLight3D" parent="Map" unique_id=1293199726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1706796, 0.41972017, 4.67232)
+shadow_enabled = true
+omni_range = 7.129
+
 [node name="OmniLight3D3" type="OmniLight3D" parent="Map" unique_id=2117438292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5119457, 2.0338717, -4.130885)
 visible = false
@@ -141,24 +642,18 @@ light_energy = 14.8
 shadow_enabled = true
 omni_range = 7.129
 
-[node name="Node3D" type="Node3D" parent="Map" unique_id=760255992]
-script = ExtResource("4_j5jx5")
-
-[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Map" unique_id=547817842]
+[node name="floorParticleCollisionBox" type="GPUParticlesCollisionBox3D" parent="Map" unique_id=547817842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3703613, -0.42626953, 0.2727661)
 size = Vector3(12.740723, 1.1474609, 11.473755)
 
 [node name="officeDoorLeft" parent="Map" unique_id=615148482 node_paths=PackedStringArray("DustParticles", "CloseSound") instance=ExtResource("5_lpvoh")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.497, 1.255, -2.5552142)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.497, 3.361, -2.5552142)
 script = ExtResource("6_lpvoh")
 ActiveInEditor = true
-Closed = true
 DustParticles = NodePath("GPUParticles3D")
 CloseSound = NodePath("AudioStreamPlayer3D")
-DustPlayed = true
 doorYCurve = SubResource("Curve_lpvoh")
 doorCloseSpeed = 3.56
-_close_amt = 1.0
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Map/officeDoorLeft" unique_id=821903032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1342056, 0)
@@ -219,10 +714,6 @@ bus = &"SFX"
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Map/officeDoorRight" unique_id=1355363372]
 size = Vector3(3.14, 4.5, 0.55)
 
-[node name="GPUParticlesCollisionBox3D2" type="GPUParticlesCollisionBox3D" parent="Map" unique_id=1890936289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3703613, -0.42626953, 0.2727661)
-size = Vector3(12.740723, 1.1474609, 11.473755)
-
 [node name="buttonRight" parent="Map" unique_id=1111124036 node_paths=PackedStringArray("door", "touchbox", "click_sound_player") instance=ExtResource("10_dfedx")]
 transform = Transform3D(5.2453665e-08, 0, 0.39999998, 0, 0.39999998, 0, -0.39999998, 0, 5.2453665e-08, 5.619799, 1.3372657, 3.3503232)
 script = ExtResource("11_dfedx")
@@ -261,46 +752,91 @@ volume_db = -3.96
 unit_size = 3.2
 bus = &"SFX"
 
-[node name="Cameras" type="Node2D" parent="." unique_id=850349293]
+[node name="light" parent="Map" unique_id=363793793 instance=ExtResource("18_f6bwt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.745453, 3.0613265, 0.5728894)
 
-[node name="StaticLayer" type="CanvasLayer" parent="Cameras" unique_id=301298820]
-layer = 90
-visible = false
+[node name="SpotLight3D" type="SpotLight3D" parent="Map/light" unique_id=1350942564]
+transform = Transform3D(1, -3.821371e-15, -8.742278e-08, 3.821371e-15, -1, 8.742278e-08, -8.742278e-08, -8.742278e-08, -1, 0, -0.017310143, 0.14941597)
+light_color = Color(1, 1, 0, 1)
+light_energy = 2.585
+light_volumetric_fog_energy = 0.46
+light_size = 0.225
+light_cull_mask = 4294443007
+shadow_enabled = true
+spot_range = 6.8103614
+spot_angle = 76.4
 
-[node name="ColorRect" type="ColorRect" parent="Cameras/StaticLayer" unique_id=1411660547]
-material = SubResource("ShaderMaterial_jr7lc")
-offset_right = 1920.0
-offset_bottom = 1080.0
-size_flags_vertical = 3
-mouse_filter = 2
+[node name="cameraUI" type="MarginContainer" parent="." unique_id=1032276327]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -796.0
+offset_top = -744.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
 
-[node name="StaticLayer2" type="CanvasLayer" parent="Cameras" unique_id=1746393457]
-layer = 9999
-visible = false
+[node name="HBoxContainer" type="HBoxContainer" parent="cameraUI" unique_id=897183607]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 17
 
-[node name="ColorRect" type="ColorRect" parent="Cameras/StaticLayer2" unique_id=388112580]
-material = SubResource("ShaderMaterial_jtiad")
-offset_right = 1920.0
-offset_bottom = 1080.0
-size_flags_vertical = 3
-mouse_filter = 2
-color = Color(1, 1, 1, 0.078431375)
+[node name="Map" type="TextureRect" parent="cameraUI/HBoxContainer" unique_id=2028581396]
+layout_mode = 2
+size_flags_horizontal = 16
+size_flags_vertical = 17
+texture = ExtResource("18_mxwfo")
+expand_mode = 3
+stretch_mode = 5
 
-[node name="00_left_door" type="SubViewportContainer" parent="Cameras" unique_id=293888455]
-visible = false
-material = SubResource("ShaderMaterial_1n2e5")
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="00" type="Button" parent="cameraUI/HBoxContainer/Map" unique_id=649023512 node_paths=PackedStringArray("cameras")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.13295
+offset_top = 105.0
+offset_right = -67.13295
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"CameraButton"
+text = "00"
+script = ExtResource("19_7xgsy")
+cameras = NodePath("../../../../Map/cameraTv")
 
-[node name="00_left_door" type="SubViewport" parent="Cameras/00_left_door" unique_id=944149678]
-handle_input_locally = false
-size = Vector2i(1600, 900)
-render_target_update_mode = 0
+[node name="01" type="Button" parent="cameraUI/HBoxContainer/Map" unique_id=1968925995 node_paths=PackedStringArray("cameras")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.13295
+offset_top = 23.0
+offset_right = -63.13295
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"CameraButton"
+text = "99"
+script = ExtResource("19_7xgsy")
+cameras = NodePath("../../../../Map/cameraTv")
+camera = 1
 
-[node name="physical" type="Camera3D" parent="Cameras/00_left_door/00_left_door" unique_id=105518237]
-transform = Transform3D(0.4621711, -0.29860067, 0.8350063, -0.011466354, 0.9395136, 0.34231937, -0.8867166, -0.16778459, 0.43079224, 20.189394, 4.2909636, -2.7964478)
-attributes = SubResource("CameraAttributesPhysical_ccv5v")
-fov = 45.197388
+[node name="TextureButton" type="TextureButton" parent="cameraUI/HBoxContainer" unique_id=831922553]
+custom_minimum_size = Vector2(165.035, 0)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_jtiad")
+texture_pressed = SubResource("AtlasTexture_lxx0k")
+texture_hover = SubResource("AtlasTexture_wc0xb")
+stretch_mode = 5
 
-[node name="AudioListener3D" type="AudioListener3D" parent="Cameras/00_left_door/00_left_door/physical" unique_id=1866700200]
-current = true
+[connection signal="pressed" from="cameraUI/HBoxContainer/TextureButton" to="Map/cameraTv" method="exit"]

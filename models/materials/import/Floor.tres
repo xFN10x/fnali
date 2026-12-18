@@ -7,14 +7,16 @@
 [resource]
 resource_name = "Floor"
 cull_mode = 2
+vertex_color_use_as_albedo = true
 albedo_color = Color(0.6137438, 0.6137438, 0.6137438, 1)
 albedo_texture = ExtResource("1_430u7")
 metallic = 1.0
 metallic_texture = ExtResource("2_0f2lg")
-metallic_texture_channel = 4
+metallic_texture_channel = 2
 roughness_texture = ExtResource("2_0f2lg")
-roughness_texture_channel = 4
+roughness_texture_channel = 1
 normal_enabled = true
+normal_scale = 9.25
 normal_texture = ExtResource("3_hwoq2")
 uv1_scale = Vector3(6.295, 6.295, 6.295)
 uv1_triplanar = true

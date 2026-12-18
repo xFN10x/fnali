@@ -15,3 +15,5 @@ Haunted Child: If you see it on the camera, you have to close it instantly, or e
 Disrupter: If you see it on the camera, you have to NOT close it instantly, or else it disables all the cameras, until you get the IT guy to fix it.
 
 Red Floating Eye: It spawns randomly, and it roams the halls. If you see it, you need to contact a co-worker, or else it will start killing people.
+
+Orb of Light: It spawns randomly, and it roams the halls. it blinds cameras, and you if you see it

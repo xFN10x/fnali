@@ -1,7 +1,17 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://bjplmu5p2aa4y"]
 
+[ext_resource type="Texture2D" uid="uid://dvo412r273vrt" path="res://models/materials/worn-aluminum-bl/worn-aluminum_roughness.png" id="1_6nr5c"]
+[ext_resource type="Texture2D" uid="uid://d3s2pj8wea6ve" path="res://models/materials/worn-aluminum-bl/worn-aluminum_normal-ogl.png" id="2_nnbmk"]
+
 [resource]
 resource_name = "DefaultMaterial"
 cull_mode = 2
 vertex_color_use_as_albedo = true
-roughness = 0.5
+albedo_color = Color(0.51315147, 0.51315147, 0.51315147, 1)
+metallic = 1.0
+metallic_texture = ExtResource("1_6nr5c")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("1_6nr5c")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("2_nnbmk")
