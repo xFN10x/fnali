@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ctvor4fqi31ru"]
+
+[resource]
+resource_name = "Golden man bathroom_1"
+vertex_color_use_as_albedo = true

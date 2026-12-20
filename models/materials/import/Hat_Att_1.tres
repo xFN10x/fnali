@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dj7fwhkil06c0"]
+
+[resource]
+resource_name = "Hat_Att_1"
+vertex_color_use_as_albedo = true

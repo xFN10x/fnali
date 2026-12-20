@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dcih53ty1fyy7"]
+
+[resource]
+resource_name = "Handle_1"
+vertex_color_use_as_albedo = true

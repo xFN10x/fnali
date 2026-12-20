@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dcw3pkbyd35d7"]
+
+[resource]
+resource_name = "Root_Att_1"
+vertex_color_use_as_albedo = true

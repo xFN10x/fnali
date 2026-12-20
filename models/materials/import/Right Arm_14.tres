@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://0iywv5nva7ha"]
+
+[resource]
+resource_name = "Right Arm_14"
+vertex_color_use_as_albedo = true

@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dyi5uucc7olmq"]
+
+[resource]
+resource_name = "LeftCollar_Att_1"
+vertex_color_use_as_albedo = true

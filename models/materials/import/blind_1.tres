@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cmy65qd56ir2u"]
+
+[resource]
+resource_name = "blind_1"
+vertex_color_use_as_albedo = true

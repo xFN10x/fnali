@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://chkd5r38je0w7"]
+
+[resource]
+resource_name = "Left Arm_12"
+vertex_color_use_as_albedo = true

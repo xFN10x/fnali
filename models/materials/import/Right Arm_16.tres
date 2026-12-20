@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://buajao3utofy2"]
+
+[resource]
+resource_name = "Right Arm_16"
+vertex_color_use_as_albedo = true

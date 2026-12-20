@@ -55,6 +55,7 @@ func _process(delta: float) -> void:
 			else:
 				k.visible = false
 				
+	# make some things
 	_last_menu = current_menu
 	if (Input.is_action_just_pressed("in_skipintro") and not skip_to_timer >= skip_to):
 		skip_to_timer = skip_to

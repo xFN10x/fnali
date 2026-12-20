@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://brdujp8fydpee"]
+
+[resource]
+resource_name = "Part_111"
+vertex_color_use_as_albedo = true

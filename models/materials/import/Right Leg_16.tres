@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ky8abs0hcm5w"]
+
+[resource]
+resource_name = "Right Leg_16"
+vertex_color_use_as_albedo = true
